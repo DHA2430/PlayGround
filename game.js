@@ -6,6 +6,8 @@
     node: 'opening', day: 0, insight: 0, level: 1, suspicion: 1, reputation: 2,
     bond: 0, proof: false, clue: false, headFound: false, stabilized: false,
     secretKnown: false, active: null, ending: null, log: [], flags: {},
+    seed: Math.floor(Math.random() * 0xffffffff), run: 1, weather: null,
+    route: null, roster: null, encounterHistory: [], triggerSince: {},
   });
   let state = loadState();
   let toastTimer;
