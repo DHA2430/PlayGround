@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101210">
+  <meta name="description" content="A dark fantasy choice-driven RPG about the cost of bringing the dead back.">
+  <title>The Last Mercy — A CYOA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="The Last Mercy home" id="homeLink"><span class="mark">✳</span><span>THE LAST MERCY<small>A CHOICE-DRIVEN RPG</small></span></a>
+      <div class="top-meta"><span class="world-state"><i></i> THE LONG QUIET · YEAR 418</span><span class="top-divider"></span><span id="dayLabel">PROLOGUE</span></div>
+      <button class="icon-button" id="soundButton" aria-label="Toggle ambient sound" title="Ambient sound is off">♫<span class="sr-only">Toggle ambient sound</span></button>
+    </header>
+
+    <main class="layout">
+      <aside class="left-rail">
+        <section class="identity-card">
+          <div class="portrait-frame"><div class="portrait-halo"></div><div class="portrait-sigil">✦</div><span class="portrait-caption">THE STRANGER</span></div>
+          <div class="identity-copy"><span class="eyebrow">YOU ARE KNOWN AS</span><h2>The Veiled<br>Wanderer</h2><p>A woman to the world.<br>A question to yourself.</p></div>
+          <div class="identity-foot"><span>NO HOUSE</span><span>NO HISTORY</span></div>
+        </section>
+
+        <section class="rail-section power-card">
+          <div class="section-heading"><span class="eyebrow">INNATE GIFT</span><button class="tiny-info" id="powerInfo" aria-label="Explain your power">?</button></div>
+          <div class="power-title"><span class="power-glyph">◉</span><div><h3>Last Mercy</h3><span id="powerLevel">LEVEL I · THE BORROWED WEEK</span></div></div>
+          <p class="power-desc">You can call a dead body to motion. The soul is another matter.</p>
+          <div class="power-meter"><span id="powerMeterFill"></span></div>
+          <div class="power-limits"><span><b id="slotsLabel">0 / 1</b> vessels</span><span><b id="insightLabel">0</b> insight</span></div>
+          <button class="upgrade-button" id="upgradeButton"><span>↗</span> IMPROVE THE GIFT <b id="upgradeCost">—</b></button>
+        </section>
+
+        <section class="rail-section status-card">
+          <div class="section-heading"><span class="eyebrow">YOUR CONDITION</span><span class="status-dot">● STEADY</span></div>
+          <div class="stat-row"><span>Resolve</span><div class="stat-track"><i style="width:72%"></i></div><b>7</b></div>
+          <div class="stat-row"><span>Suspicion</span><div class="stat-track suspicion-track"><i id="suspicionBar" style="width:8%"></i></div><b id="suspicionValue">1</b></div>
+          <div class="stat-row"><span>Reputation</span><div class="stat-track rep-track"><i id="reputationBar" style="width:20%"></i></div><b id="reputationValue">2</b></div>
+        </section>
+
+        <div class="rail-bottom"><button class="text-button" id="journalButton">▤ &nbsp;FIELD JOURNAL <span>J</span></button><button class="text-button" id="restartButton">↺ &nbsp;BEGIN AGAIN</button><div class="autosave"><i></i><span id="saveLabel">AUTO-SAVE READY</span></div></div>
+      </aside>
+
+      <section class="story-column" aria-live="polite">
+        <div class="chapter-line"><span id="chapterName">A BODY IN THE ROAD</span><span class="chapter-rule"></span><span id="chapterCount">01 / 07</span></div>
+        <div class="story-card">
+          <div class="story-art" id="storyArt" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-symbol" id="artSymbol">✳</div><div class="art-coordinate">NORTH ROAD&nbsp; / &nbsp;ASHFALL</div><span class="art-scratch scratch-a"></span><span class="art-scratch scratch-b"></span></div>
+          <div class="story-content">
+            <div class="scene-kicker" id="sceneKicker">FIELD NOTE 01 <span>•</span> THE GREY MARCH</div>
+            <h1 id="sceneTitle">The road remembers<br>what the world forgets.</h1>
+            <div class="story-copy" id="storyCopy"></div>
+            <div class="scene-aside" id="sceneAside"></div>
+            <div class="choice-list" id="choiceList"></div>
+            <div class="scene-footer"><span id="consequenceHint">YOUR CHOICES SHAPE WHAT SURVIVES.</span><span id="choiceCount"></span></div>
+          </div>
+        </div>
+        <div class="lower-bar"><div class="location"><span class="location-pin">⌖</span><div><span class="eyebrow">CURRENT LOCATION</span><b id="locationLabel">THE NORTH ROAD</b></div></div><div class="travel-status"><span class="travel-dot"></span><span id="travelLabel">WIND FROM THE WEST</span></div><button class="journal-link" id="journalLink">OPEN JOURNAL ↗</button></div>
+      </section>
+
+      <aside class="right-rail">
+        <section class="right-section revival-section">
+          <div class="section-heading"><span class="eyebrow">THE BORROWED</span><span class="live-tag"><i></i> LIVE</span></div>
+          <div id="revivalPanel" class="revival-empty"><div class="empty-rune">⌁</div><p>No soul is tethered.<br><b>One vessel at a time.</b></p></div>
+          <div id="revivalActive" class="revival-active hidden"></div>
+          <div class="thin-rule"></div>
+          <div class="rule-note"><span class="rule-mark">!</span><p>A living sacrifice is required.<br>Its worth shapes the returned.</p></div>
+        </section>
+
+        <section class="right-section world-section">
+          <div class="section-heading"><span class="eyebrow">THE WORLD, THINNING</span><span class="map-mark">✣</span></div>
+          <div class="world-stat"><span>Human men</span><b>NONE RECORDED</b></div>
+          <div class="world-stat"><span>Ageing women</span><b>NONE RECORDED</b></div>
+          <div class="world-stat"><span>Curse-seekers</span><b id="seekerCount">FEW REMAIN</b></div>
+          <p class="world-note">Women stopped growing old. Men stopped being born. The scholars who once sought an answer are nearly gone.</p>
+        </section>
+
+        <section class="right-section factions-section">
+          <div class="section-heading"><span class="eyebrow">EYES ON YOU</span><span class="faction-count">03</span></div>
+          <div class="faction-row"><span class="faction-icon icon-concord">⌬</span><div><b>The Concord</b><small>Last cure-seekers</small></div><span class="faction-mood" id="concordMood">WATCHING</span></div>
+          <div class="faction-row"><span class="faction-icon icon-choir">♢</span><div><b>Ashen Choir</b><small>Elven hardliners</small></div><span class="faction-mood hostile" id="choirMood">HOSTILE</span></div>
+          <div class="faction-row"><span class="faction-icon icon-court">♜</span><div><b>Iron Court</b><small>Human collectors</small></div><span class="faction-mood" id="courtMood">HUNGRY</span></div>
+        </section>
+        <div class="side-foot"><span>NO GOOD DEED GOES UNCOUNTED</span><span>v. 1.0</span></div>
+      </aside>
+    </main>
+
+    <footer class="mobile-footer"><button id="mobileJournal">JOURNAL</button><span>THE LONG QUIET</span><button id="mobileRestart">RESTART</button></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="modal" class="modal"><div class="modal-head"><span class="eyebrow" id="modalEyebrow">FIELD JOURNAL</span><button class="modal-close" id="modalClose" aria-label="Close">×</button></div><div id="modalBody"></div></dialog>
+  <script src="game.js"></script>
+</body>
+</html>
